@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Sol 💗</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    background: #ffebf8;
+    font-family: "Nunito", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  h1 {
+    font-family: "Fredoka", sans-serif;
+    font-size: 2.4rem;
+    color: #ff4f9a;
+    margin-top: 35px;
+    text-shadow: 3px 3px #ffc1de;
+  }
+
+  #counter {
+    font-size: 1rem;
+    color: #ff7fbd;
+    font-weight: 600;
+    margin-top: -6px;
+    text-shadow: 1px 1px #ffd7ea;
+  }
+
+  /* THEO STICKER CARTOON */
+  #theo {
+    width: 170px;
+    margin-top: 10px;
+    filter: drop-shadow(0px 5px 0px #fb8ac2)
+            drop-shadow(0px 10px 20px rgba(0,0,0,0.15));
+    animation: bounce 2.3s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-14px) rotate(3deg); }
+    100% { transform: translateY(0); }
+  }
+
+  /* BOTÓN CN */
+  button {
+    margin-top: 22px;
+    background: #ff4f9a;
+    color: white;
+    padding: 16px 36px;
+    border-radius: 16px;
+    border: 4px solid #ff9cc9;
+    font-size: 1.2rem;
+    cursor: pointer;
+    font-family: "Fredoka", sans-serif;
+    transition: 0.2s;
+    box-shadow: 4px 4px 0px #ffa8d6;
+  }
+
+  button:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 6px 6px 0px #ffa8d6;
+  }
+
+  /* TARJETA RAZÓN */
+  #reasonBox {
+    background: white;
+    padding: 25px;
+    width: 280px;
+    border-radius: 22px;
+    border: 4px solid #ffacd7;
+    margin-top: 20px;
+    font-size: 1.1rem;
+    color: #444;
+    box-shadow: 5px 5px 0px #ffa8d6, 
+                0px 12px 25px rgba(0,0,0,0.12);
+    opacity: 0;
+    transform: translateY(15px) scale(0.9);
+    transition: 0.25s;
+  }
+
+  #reasonBox.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* ELEMENTOS CARTOON SUAVES */
+  .heart {
+    position: fixed;
+    color: #ff7fbd;
+    font-size: 22px;
+    animation: floaty 4.8s linear forwards;
+    opacity: 0.8;
+    text-shadow: 2px 2px #ffc1de;
+  }
+
+  @keyframes floaty {
+    0%   { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+  }
+
+  /* BURBUJAS LATERALES */
+  .bubble {
+    position: fixed;
+    background: #ffd5ec;
+    border: 3px solid #ffb7dd;
+    opacity: 0.45;
+    border-radius: 50%;
+    animation: floatB 10s ease-in-out infinite;
+  }
+
+  @keyframes floatB {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-25px); }
+    100% { transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<h1>Sol, tocá acá 💗</h1>
+<div id="counter"></div>
+
+<img id="theo" src="https://i.postimg.cc/NjFKXw7S/Chat-GPT-Image-22-oct-2025-11-38-59-a-m-removebg-preview.png" alt="Theo sticker">
+
+<button onclick="showReason()">Dame una razón ✨</button>
+
+<div id="reasonBox"></div>
+
+<script>
+  const reasons = [
+  "Porque cuando estoy con vos todo baja un cambio, incluso mis pensamientos.",
+  "Porque tenés una forma de mirarme que me acomoda entero.",
+  "Porque convivir con vos es liviano, y eso no pasa con cualquiera.",
+  "Porque tu presencia tiene esa mezcla justa entre calma y energía.",
+  "Porque me hacés reír en momentos donde nadie más podría.",
+  "Porque te preocupás por los detalles que no digo en voz alta.",
+  "Porque tenés una sensibilidad que admiro más de lo que te digo.",
+  "Porque me siento en casa aunque estemos en cualquier lado.",
+  "Porque cuidás de Theo como si fuera una parte nuestra.",
+  "Porque cuando hablo, escuchás de verdad, no por compromiso.",
+  "Porque con vos puedo ser honesto, incluso en lo que me cuesta.",
+  "Porque tenés un corazón enorme pero no andás alardeándolo.",
+  "Porque tenés carácter, opinión y no te dejás llevar por cualquiera.",
+  "Porque tenés esa forma tan tuya de hacerme sentir acompañado.",
+  "Porque nos bancamos sin dramatizar, y eso vale oro.",
+  "Porque te brillan los ojos cuando hablás de algo que te importa.",
+  "Porque sos leal, incluso cuando las cosas están difíciles.",
+  "Porque con vos la vida se siente más simple.",
+  "Porque te puedo confiar lo que no le cuento a nadie.",
+  "Porque tenés una fuerza interna que a veces ni vos notás.",
+  "Porque me hacés querer ser mejor, no por presión, por inspiración.",
+  "Porque nuestra forma de querernos es nuestra, sin copiar nada.",
+  "Porque me das paz sin dejar de divertirme.",
+  "Porque cuando estoy lejos tu voz me ordena todo.",
+  "Porque sos buena persona en lo profundo, sin pose.",
+  "Porque tus pequeñas rutinas conmigo me hacen sentir elegido.",
+  "Porque con vos soy más yo que nunca.",
+  "Porque tus abrazos tienen un timing perfecto.",
+  "Porque tu forma de ver la vida me suma, no me chupa energía.",
+  "Porque cuando te veo llegar siento que todo está bien."
+];
+
+
+  function showReason() {
+    const box = document.getElementById("reasonBox");
+    const random = reasons[Math.floor(Math.random() * reasons.length)];
+
+    box.classList.remove("show");
+    setTimeout(() => {
+      box.innerHTML = random;
+      box.classList.add("show");
+    }, 120);
+  }
+
+  /* Contador de días viviendo juntos */
+  const start = new Date("2024-09-01");
+  const counter = document.getElementById("counter");
+
+  function updateCounter() {
+    const now = new Date();
+    const days = Math.floor((now - start) / (1000*60*60*24));
+    counter.textContent = `${days} días viviendo juntos y siendo un equipo 💕`;
+  }
+  updateCounter();
+
+  /* Corazones cartoon flotando */
+  function createHeart() {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.textContent = "💗";
+    h.style.left = Math.random()*100 + "vw";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 4800);
+  }
+  setInterval(createHeart, 800);
+
+  /* Burbujas cartoon */
+  for (let i = 0; i < 6; i++) {
+    const b = document.createElement("div");
+    b.className = "bubble";
+    const s = 40 + Math.random()*80;
+    b.style.width = s + "px";
+    b.style.height = s + "px";
+    b.style.left = Math.random()*100 + "vw";
+    b.style.bottom = (Math.random()*100) + "px";
+    b.style.animationDuration = (8 + Math.random()*4) + "s";
+    document.body.appendChild(b);
+  }
+</script>
+
+</body>
+</html>
